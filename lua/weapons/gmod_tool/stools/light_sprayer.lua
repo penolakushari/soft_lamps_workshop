@@ -53,7 +53,7 @@ function TOOL:Think()
 	if SERVER then
 		local Ply = self:GetOwner()
 		if Ply:KeyDown(IN_RELOAD) then
-			local ScanFOV = math.Clamp(self:GetClientNumber("scan_fov"), 1, 179)
+			local ScanFOV = math.min(math.max(self:GetClientNumber("scan_fov"), 1), 179)
 			Ply:SetFOV(ScanFOV, 0)
 		end
 		if Ply:KeyReleased(IN_RELOAD) then
@@ -70,8 +70,9 @@ local function OverrideCalcViewLS()
 
 				local Tool = Ply:GetTool()
 				local ViewOverride = {}
+				local ScanFOV = math.min(math.max(Tool:GetClientNumber("scan_fov"), 1), 179)
 
-				ViewOverride.fov = Tool:GetClientNumber("scan_fov")
+				ViewOverride.fov = ScanFOV
 				ViewOverride.zfar = Tool:GetClientNumber("scan_farz") + 2
 				ViewOverride.znear = Tool:GetClientNumber("scan_nearz")
 
